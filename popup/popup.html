@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Context Pop Settings</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <header>
+      <h1>🔍 Context Pop</h1>
+      <p class="subtitle">Press Ctrl+Shift+K for instant research</p>
+    </header>
+    
+    <div class="section">
+      <h2>API Keys</h2>
+      <p class="help-text">Add your API keys to enable features</p>
+      
+      <div class="input-group">
+        <label for="llm-provider">LLM Provider <span class="required">*Choose one</span></label>
+        <select id="llm-provider">
+          <option value="deepseek">DeepSeek</option>
+          <option value="openai">OpenAI</option>
+          <option value="anthropic">Claude (Anthropic)</option>
+          <option value="gemini">Gemini (Google)</option>
+        </select>
+        <p class="help-text" style="margin-top:8px;">
+          Pick one provider for AI summaries + analysis. You can switch anytime.
+        </p>
+      </div>
+
+      <div class="input-group" data-provider="deepseek">
+        <label for="deepseek-key">DeepSeek API Key <span class="required">*Required if selected</span></label>
+        <input type="password" id="deepseek-key" placeholder="sk-..." autocomplete="off">
+        <a href="https://platform.deepseek.com/api_keys" target="_blank" class="link">Get API key →</a>
+      </div>
+
+      <div class="input-group" data-provider="openai">
+        <label for="openai-key">OpenAI API Key <span class="required">*Required if selected</span></label>
+        <input type="password" id="openai-key" placeholder="sk-..." autocomplete="off">
+        <a href="https://platform.openai.com/api-keys" target="_blank" class="link">Get API key →</a>
+      </div>
+
+      <div class="input-group" data-provider="anthropic">
+        <label for="anthropic-key">Anthropic API Key <span class="required">*Required if selected</span></label>
+        <input type="password" id="anthropic-key" placeholder="sk-ant-..." autocomplete="off">
+        <a href="https://console.anthropic.com/settings/keys" target="_blank" class="link">Get API key →</a>
+      </div>
+
+      <div class="input-group" data-provider="gemini">
+        <label for="gemini-key">Gemini API Key <span class="required">*Required if selected</span></label>
+        <input type="password" id="gemini-key" placeholder="AIza..." autocomplete="off">
+        <a href="https://aistudio.google.com/app/apikey" target="_blank" class="link">Get API key →</a>
+      </div>
+
+      <div class="input-group">
+        <label for="llm-model">Model (Optional)</label>
+        <input type="text" id="llm-model" placeholder="Leave blank for default" autocomplete="off">
+        <p class="help-text" style="margin-top:6px;">
+          Defaults: DeepSeek <span class="mono">deepseek-chat</span>, OpenAI <span class="mono">gpt-4o-mini</span>, Claude <span class="mono">claude-3-5-haiku-latest</span>, Gemini <span class="mono">gemini-1.5-flash</span>
+        </p>
+      </div>
+
+      <div class="input-group">
+        <label for="newsapi-key">NewsAPI Key <span class="optional">Optional</span></label>
+        <input type="password" id="newsapi-key" placeholder="Your NewsAPI key" autocomplete="off">
+        <a href="https://newsapi.org/register" target="_blank" class="link">Get free API key →</a>
+      </div>
+
+      <div class="input-group">
+        <label for="gnews-key">GNews API Key <span class="optional">Optional</span></label>
+        <input type="password" id="gnews-key" placeholder="Your GNews key" autocomplete="off">
+        <a href="https://gnews.io/register" target="_blank" class="link">Get free API key →</a>
+      </div>
+
+<div class="input-group">
+        <label for="poly-api-key">
+          Polymarket API Key
+          <span class="optional">Optional</span>
+        </label>
+        <input type="password" id="poly-api-key" placeholder="POLYMARKET_API_KEY" autocomplete="off">
+      </div>
+
+      <div class="input-group">
+        <label for="poly-api-secret">
+          Polymarket API Secret
+          <span class="optional">Optional</span>
+        </label>
+        <input type="password" id="poly-api-secret" placeholder="POLYMARKET_API_SECRET" autocomplete="off">
+      </div>
+
+      <div class="input-group">
+        <label for="poly-api-passphrase">
+          Polymarket API Passphrase
+          <span class="optional">Optional</span>
+        </label>
+        <input type="password" id="poly-api-passphrase" placeholder="POLYMARKET_API_PASSPHRASE" autocomplete="off">
+      </div>
+
+      <button id="save-keys" class="primary-button">Save API Keys</button>
+      <div id="save-status" class="status-message"></div>
+    </div>
+
+    <div class="section">
+      <h2>Polymarket (Local)</h2>
+      <div class="feature-toggles">
+        <label class="toggle">
+          <input type="checkbox" id="poly-alerts">
+          <span>Enable alerts (notifications)</span>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" id="poly-logging">
+          <span>Log market snapshots (IndexedDB)</span>
+        </label>
+      </div>
+
+      <h3 style="margin-top:12px;">Alert thresholds</h3>
+      <div class="input-group">
+        <label for="poly-alert-whale">Whale print min notional ($)</label>
+        <input id="poly-alert-whale" type="number" min="0" step="100" placeholder="5000">
+      </div>
+      <div class="input-group">
+        <label for="poly-alert-move">Odds move threshold (%)</label>
+        <input id="poly-alert-move" type="number" min="0" step="0.1" placeholder="2">
+      </div>
+      <div class="input-group">
+        <label for="poly-alert-window">Odds move window (seconds)</label>
+        <input id="poly-alert-window" type="number" min="1" step="1" placeholder="60">
+      </div>
+      <div class="input-group">
+        <label for="poly-alert-spoof">Spoof score threshold (0-100)</label>
+        <input id="poly-alert-spoof" type="number" min="0" max="100" step="1" placeholder="75">
+      </div>
+      <div class="input-group">
+        <label for="poly-alert-cooldown">Alert cooldown (seconds)</label>
+        <input id="poly-alert-cooldown" type="number" min="10" step="10" placeholder="120">
+      </div>
+
+      <p class="help-text">All data stays local. Keys are only used to call Polymarket endpoints.</p>
+    </div>
+    
+    <div class="section">
+      <h2>Quick Start</h2>
+      <ol class="instructions">
+        <li>Select an LLM provider above and add its API key</li>
+        <li>Visit any webpage</li>
+        <li>Press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd></li>
+        <li>Get instant AI-powered research!</li>
+      </ol>
+    </div>
+    
+    <div class="section">
+      <h2>Features</h2>
+      <div class="feature-toggles">
+        <label class="toggle">
+          <input type="checkbox" id="enable-news" checked>
+          <span>Fetch latest news</span>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" id="enable-social" checked>
+          <span>Analyze social sentiment</span>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" id="auto-detect" checked>
+          <span>Auto-detect stocks/crypto</span>
+        </label>
+      </div>
+    </div>
+    
+    <div class="section">
+      <h2>Diagnostics</h2>
+      <p class="help-text">Last background error (if any):</p>
+      <pre id="diag" class="diag">(none)</pre>
+      <button id="clear-diag" class="secondary-button">Clear</button>
+    </div>
+
+    <footer>
+      <div class="stats" id="stats">
+        <span id="usage-count">0 analyses today</span>
+      </div>
+      <div class="version">v2.0.0</div>
+    </footer>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>

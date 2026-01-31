@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test Context Pop Overlay</title>
+  <link rel="stylesheet" href="styles/overlay.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background: #f0f0f0;
+    }
+    h1 { color: #333; }
+    p { line-height: 1.6; }
+    button {
+      background: #3b82f6;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background: #2563eb;
+    }
+  </style>
+</head>
+<body>
+  <h1>Context Pop Overlay Test</h1>
+  <p>This is a test page to preview the Context Pop overlay styling.</p>
+  <p>Click the button below to show the overlay (or press Escape to close it).</p>
+  
+  <button onclick="showOverlay()">Show Overlay</button>
+  
+  <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+  
+  <script>
+    function showOverlay() {
+      // Remove existing overlay if any
+      const existing = document.querySelector('.context-pop-overlay');
+      if (existing) existing.remove();
+      
+      // Create overlay
+      const overlay = document.createElement('div');
+      overlay.className = 'context-pop-overlay';
+      overlay.innerHTML = `
+        <div class="context-pop-header">
+          <h2 class="context-pop-title">
+            <span>🔍</span>
+            Context Pop
+          </h2>
+          <button class="context-pop-close" onclick="closeOverlay()">×</button>
+        </div>
+        
+        <div class="context-pop-context">
+          <strong>Analyzing:</strong> Test topic for demonstration
+        </div>
+        
+        <div class="context-pop-section">
+          <div class="context-pop-section-header">
+            <span class="context-pop-section-icon">📰</span>
+            <h3 class="context-pop-section-title">LATEST (24-48h)</h3>
+          </div>
+          <div class="context-pop-section-content">
+            This is a test of the latest news section. In the real extension, this would show recent developments about the topic you're researching.
+          </div>
+        </div>
+        
+        <div class="context-pop-section">
+          <div class="context-pop-section-header">
+            <span class="context-pop-section-icon">📊</span>
+            <h3 class="context-pop-section-title">KEY NUMBERS</h3>
+          </div>
+          <div class="context-pop-section-content">
+            <ul>
+              <li>Price: <span class="number">$123.45</span> (+<span class="number">5.67%</span>)</li>
+              <li>Market Cap: <span class="number">$1.2B</span></li>
+              <li>Volume: <span class="number">10.5M</span> shares</li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="context-pop-section">
+          <div class="context-pop-section-header">
+            <span class="context-pop-section-icon">💬</span>
+            <h3 class="context-pop-section-title">WHAT PEOPLE ARE SAYING</h3>
+          </div>
+          <div class="context-pop-section-content">
+            Overall sentiment appears bullish with analysts raising price targets. Social media discussions focus on recent partnership announcements.
+          </div>
+        </div>
+        
+        <div class="context-pop-section">
+          <div class="context-pop-section-header">
+            <span class="context-pop-section-icon">🔍</span>
+            <h3 class="context-pop-section-title">THE REAL STORY</h3>
+          </div>
+          <div class="context-pop-section-content">
+            This company is experiencing growth due to strong Q4 earnings and expanding market share. The recent acquisition positions them well for 2024.
+          </div>
+        </div>
+        
+        <div class="context-pop-section">
+          <div class="context-pop-section-header">
+            <span class="context-pop-section-icon">⚠️</span>
+            <h3 class="context-pop-section-title">WATCH OUT FOR</h3>
+          </div>
+          <div class="context-pop-section-content">
+            <ul>
+              <li class="context-pop-warning">High valuation compared to peers</li>
+              <li class="context-pop-warning">Regulatory challenges in EU markets</li>
+              <li class="context-pop-warning">Dependency on single supplier</li>
+            </ul>
+          </div>
+        </div>
+      `;
+      
+      document.body.appendChild(overlay);
+      
+      // Add escape key handler
+      document.addEventListener('keydown', function escHandler(e) {
+        if (e.key === 'Escape') {
+          closeOverlay();
+          document.removeEventListener('keydown', escHandler);
+        }
+      });
+    }
+    
+    function closeOverlay() {
+      const overlay = document.querySelector('.context-pop-overlay');
+      if (overlay) {
+        overlay.classList.add('closing');
+        setTimeout(() => overlay.remove(), 300);
+      }
+    }
+  </script>
+</body>
+</html>
